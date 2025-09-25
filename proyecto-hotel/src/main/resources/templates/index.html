@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:sec="http://www.thymeleaf.org/thymeleaf-extras-springsecurity3">
+<head>
+<meta charset="utf-8">
+<title>Dashboard Cliente</title>
+<!-- Bootstrap CSS -->
+<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/css/bootstrap.min.css">
+
+<!-- Custom CSS -->
+<style>
+    body {
+        background: linear-gradient(135deg, #6a11cb, #2575fc);
+        font-family: 'Arial', sans-serif;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .card {
+        background: white;
+        border-radius: 15px;
+        padding: 30px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        width: 90%;
+        max-width: 800px;
+        animation: fadeIn 1s ease-in-out;
+    }
+
+    h1, h4 {
+        text-align: center;
+        color: #333;
+    }
+
+    .slogan {
+        font-size: 18px;
+        color: #555;
+        text-align: center;
+        margin-bottom: 30px;
+        opacity: 0;                     /* inicia invisible */
+        animation: fadeInText 2s forwards; /* animación de 2s */
+        animation-delay: 0.5s;          /* empieza medio segundo después de cargar */
+    }
+
+    @keyframes fadeInText {
+        from { opacity: 0; transform: translateY(20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+
+    .acciones a {
+        display: inline-block;
+        margin: 10px;
+        padding: 12px 25px;
+        font-size: 16px;
+        font-weight: bold;
+        border-radius: 10px;
+        text-decoration: none;
+        color: white;
+        background: linear-gradient(45deg, #2575fc, #6a11cb);
+        transition: 0.3s;
+    }
+
+    .acciones a:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    }
+
+    .btn-logout {
+        background: linear-gradient(45deg, #dc3545, #a71d2a);
+        border: none;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 8px;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+
+    .btn-logout:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+</head>
+<body>
+
+<div class="card">
+
+    <!-- Botón de cerrar sesión -->
+    <div class="text-right" sec:authorize="isAuthenticated()">
+        <a th:href="@{/logout}" class="btn-logout">Cerrar sesión</a>
+    </div>
+
+    <!-- Bienvenida -->
+    <h1>Bienvenido a Roomify</h1>
+    <p class="slogan">Te acompañaremos en la travesía de encontrar la habitación perfecta para tu estadía</p>
+
+    <!-- Botones de acción -->
+    <div class="acciones text-center">
+        <a th:href="@{/mis-datos}">Ver mis datos</a>
+        <a th:href="@{/cliente/habitaciones}">Ver habitaciones</a>
+    </div>
+
+</div>
+
+<!-- Bootstrap JS -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.3.7/js/bootstrap.min.js"></script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
+
+
+

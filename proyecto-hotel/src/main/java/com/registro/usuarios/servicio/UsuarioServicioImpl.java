@@ -58,4 +58,14 @@ public class UsuarioServicioImpl implements UsuarioServicio {
 	public List<Usuario> listarUsuarios() {
 		return usuarioRepositorio.findAll();
 	}
+	@Override
+	public Usuario buscarPorEmail(String email) {
+    	return usuarioRepositorio.findByEmail(email);
+	}
+	@Override
+	public Usuario guardar(Usuario usuario) {
+    // Aquí simplemente usamos el repositorio para hacer UPDATE
+    	return usuarioRepositorio.save(usuario);
+}
+
 }
